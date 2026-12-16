@@ -135,6 +135,7 @@ if(NOT minizip-ng_FOUND AND OCIO_INSTALL_EXT_PACKAGES AND NOT OCIO_INSTALL_EXT_P
     )
 
     add_dependencies(MINIZIP::minizip-ng minizip-ng_install)
+    add_dependencies(minizip-ng_install ZLIB_install)
     if(OCIO_VERBOSE)
         message(STATUS "Installing minizip-ng: ${minizip-ng_LIBRARY} (version \"${minizip-ng_VERSION}\")")
     endif()

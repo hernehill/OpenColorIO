@@ -16,8 +16,8 @@
 ##################################################
 ##################################################
 
-# name = "ocio"
-name = "ocio_tools"
+name = "ocio"
+# name = "ocio_tools"
 
 version = "2.5.2.hh.1.0.0"
 
@@ -38,14 +38,14 @@ def requires():
     if this.name == "ocio":
         return [
             "glew",
-            "libexpat",
+            # "libexpat",
             "pybind11",
             "imath",
         ]
     elif this.name == "ocio_tools":
         return [
             "glew",
-            "libexpat",
+            # "libexpat",
             "pybind11",
             "imath",
             # "lcms",
@@ -55,7 +55,7 @@ def requires():
         raise ValueError("Wrong package name")
 
 
-private_build_requires = []
+private_build_requires = ["visual_studio"]
 
 variants = [
     ["python-3.11"],
@@ -68,23 +68,21 @@ def commands():
     env.OCIO_ROOT = "{root}"
     env.OCIO_LOCATION = "{root}"
     env.OCIO_INCLUDE_DIR = "{root}/include"
-    env.OCIO_LIBRARY_DIR = "{root}/lib64"
+    env.OCIO_LIBRARY_DIR = "{root}/lib"
 
-    env.PATH.append("{root}/bin")
-    env.LD_LIBRARY_PATH.append("{root}/lib64")
+    env.LD_LIBRARY_PATH.append("{root}/bin")
+    env.LD_LIBRARY_PATH.append("{root}/lib/site-packages")
+    # Require dlls to be found in PATH for Maya to load the plugin.env.PATH.append("{root}/bin")
+    env.PATH.append("{root}/lib")
+    env.PATH.append("{root}/ext/dist/include")
+    env.LD_LIBRARY_PATH.append("{root}/lib")
 
     if building:
         env.CMAKE_MODULE_PATH.append("{root}/lib64/cmake/OpenColorIO")
 
     if "python" in resolve:
-        python_ver = resolve["python"].version
-        if python_ver.major == 3:
-            if python_ver.minor == 11:
-                env.PYTHONPATH.append("{root}/lib64/python3.11/site-packages")
-                env.UE_PYTHONPATH.append("{root}/lib64/python3.11/site-packages")
-            elif python_ver.minor == 13:
-                env.PYTHONPATH.append("{root}/lib64/python3.13/site-packages")
-                env.UE_PYTHONPATH.append("{root}/lib64/python3.13/site-packages")
+        env.PYTHONPATH.append("{root}/lib/site-packages/PyOpenColorIO")
+        env.UE_PYTHONPATH.append("{root}/lib/site-packages/PyOpenColorIO")
 
 
 uuid = "repository.OpenColorIO"
