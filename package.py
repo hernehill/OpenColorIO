@@ -19,7 +19,7 @@
 name = "ocio"
 # name = "ocio_tools"
 
-version = "2.5.2.hh.1.0.0"
+version = "2.5.2.hh.1.0.1"
 
 authors = [
     "AcademySoftwareFoundation",
@@ -72,10 +72,10 @@ def commands():
 
     env.LD_LIBRARY_PATH.append("{root}/bin")
     env.LD_LIBRARY_PATH.append("{root}/lib/site-packages")
-    # Require dlls to be found in PATH for Maya to load the plugin.env.PATH.append("{root}/bin")
+    # Require dlls to be found in PATH for Maya to load the plugin.
+    env.PATH.append("{root}/bin")
     env.PATH.append("{root}/lib")
     env.PATH.append("{root}/ext/dist/include")
-    env.LD_LIBRARY_PATH.append("{root}/lib")
 
     if building:
         env.CMAKE_MODULE_PATH.append("{root}/lib64/cmake/OpenColorIO")
