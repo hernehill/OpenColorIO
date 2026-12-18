@@ -19,7 +19,7 @@
 # name = "ocio"
 name = "ocio_tools"
 
-version = "2.5.2.hh.1.0.1"
+version = "2.5.2.hh.1.0.0"
 
 authors = [
     "AcademySoftwareFoundation",
